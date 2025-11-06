@@ -1,0 +1,185 @@
+{
+  "_comment": "JoeyN64 Manager Advanced Configuration",
+  "_version": "2.0",
+  
+  "joey_volume_name": "JOEYN64",
+  "_joey_volume_name_comment": "Volume name to search for. Change if your JoeyN64 has a different name.",
+  
+  "auto_clean": true,
+  "_auto_clean_comment": "Automatically clean metadata before/after transfers",
+  
+  "auto_backup": true,
+  "_auto_backup_comment": "Automatically backup saves during operations",
+  
+  "use_staged_write": true,
+  "_use_staged_write_comment": "NEW v2.0: Use staged write system to fix macOS FAT timing (99% reliability)",
+  
+  "continuous_clean": false,
+  "_continuous_clean_comment": "Continuous monitoring and cleaning (more resource intensive)",
+  
+  "blocked_extensions": [
+    ".DS_Store",
+    ".Spotlight-V100",
+    ".Trashes",
+    ".fseventsd",
+    ".TemporaryItems",
+    ".VolumeIcon.icns",
+    ".com.apple.timemachine.donotpresent"
+  ],
+  "_blocked_extensions_comment": "File extensions to automatically remove",
+  
+  "blocked_prefixes": [
+    "._"
+  ],
+  "_blocked_prefixes_comment": "Filename prefixes to remove",
+  
+  "backup_retention_days": 30,
+  "_backup_retention_days_comment": "Number of days to keep old backups (0 = infinite)",
+  
+  "notification_enabled": true,
+  "_notification_enabled_comment": "Enable macOS notifications",
+  
+  "notification_on_mount": true,
+  "_notification_on_mount_comment": "Notify when JoeyN64 is detected",
+  
+  "notification_on_clean": true,
+  "_notification_on_clean_comment": "Notify after cleaning",
+  
+  "notification_on_transfer": true,
+  "_notification_on_transfer_comment": "Notify after ROM transfer",
+  
+  "safe_eject": true,
+  "_safe_eject_comment": "Verify all files are written before ejection",
+  
+  "verify_transfers": true,
+  "_verify_transfers_comment": "Verify file integrity after transfer",
+  
+  "max_backup_size_mb": 500,
+  "_max_backup_size_mb_comment": "Maximum total backup size in MB (0 = unlimited)",
+  
+  "log_level": "INFO",
+  "_log_level_comment": "Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL",
+  
+  "check_interval_seconds": 5,
+  "_check_interval_seconds_comment": "Daemon check interval in seconds",
+  
+  "mount_options": {
+    "enable_custom_mount": false,
+    "_enable_custom_mount_comment": "Use custom mount options below",
+    
+    "filesystem_type": "msdos",
+    "_filesystem_type_comment": "Filesystem type (msdos, exfat, etc.)",
+    
+    "options": [
+      "noappledouble",
+      "noapplexattr",
+      "noowners",
+      "nodev",
+      "nosuid"
+    ],
+    "_options_comment": "Custom mount options"
+  },
+  
+  "rom_formats": {
+    "supported_extensions": [".n64", ".z64", ".v64"],
+    "_supported_extensions_comment": "Supported ROM extensions",
+    
+    "auto_convert": false,
+    "_auto_convert_comment": "Automatically convert .z64 and .v64 to .n64",
+    
+    "verify_headers": false,
+    "_verify_headers_comment": "Verify ROM headers before transfer"
+  },
+  
+  "save_formats": {
+    "extensions": [".sav", ".eep", ".fla", ".sra", ".mpk"],
+    "_extensions_comment": "Save file extensions to recognize",
+    
+    "compress_backups": false,
+    "_compress_backups_comment": "Compress backups (saves space)"
+  },
+  
+  "staged_write_options": {
+    "_comment": "NEW v2.0: Staged Write System Configuration",
+    
+    "staging_directory": "~/.joey_manager/staging",
+    "_staging_directory_comment": "Directory for staging files before transfer",
+    
+    "create_fat_entry_first": true,
+    "_create_fat_entry_first_comment": "Create FAT entry before writing data (mimics Windows)",
+    
+    "fat_entry_delay_ms": 100,
+    "_fat_entry_delay_ms_comment": "Delay after FAT entry creation for Joey detection (milliseconds)",
+    
+    "post_write_delay_ms": 500,
+    "_post_write_delay_ms_comment": "Delay after write for filesystem flush (milliseconds)",
+    
+    "enable_filesystem_monitoring": false,
+    "_enable_filesystem_monitoring_comment": "Monitor filesystem for automatic interception (requires watchdog)"
+  },
+  
+  "advanced": {
+    "enable_debug_mode": false,
+    "_enable_debug_mode_comment": "Debug mode with detailed logs",
+    
+    "use_fsync": true,
+    "_use_fsync_comment": "Force filesystem sync after write",
+    
+    "retry_on_error": true,
+    "_retry_on_error_comment": "Automatically retry on error",
+    
+    "retry_count": 3,
+    "_retry_count_comment": "Number of retry attempts on error",
+    
+    "retry_delay_seconds": 2,
+    "_retry_delay_seconds_comment": "Delay between retry attempts",
+    
+    "prevent_spotlight_indexing": true,
+    "_prevent_spotlight_indexing_comment": "Disable Spotlight indexing of volume",
+    
+    "eject_after_transfer": false,
+    "_eject_after_transfer_comment": "Automatically eject after transfer"
+  },
+  
+  "ui_preferences": {
+    "theme": "system",
+    "_theme_comment": "UI theme: system, light, dark",
+    
+    "window_geometry": "700x600",
+    "_window_geometry_comment": "Window size (widthxheight)",
+    
+    "remember_last_rom_directory": true,
+    "_remember_last_rom_directory_comment": "Remember last ROM directory",
+    
+    "show_notifications_in_app": true,
+    "_show_notifications_in_app_comment": "Show notifications in interface",
+    
+    "auto_refresh_interval": 5,
+    "_auto_refresh_interval_comment": "Auto refresh interval in seconds (0 = disabled)"
+  },
+  
+  "custom_scripts": {
+    "pre_mount_script": "",
+    "_pre_mount_script_comment": "Script to execute before mount (full path)",
+    
+    "post_mount_script": "",
+    "_post_mount_script_comment": "Script to execute after mount",
+    
+    "pre_transfer_script": "",
+    "_pre_transfer_script_comment": "Script to execute before transfer",
+    
+    "post_transfer_script": "",
+    "_post_transfer_script_comment": "Script to execute after transfer"
+  },
+  
+  "experimental": {
+    "enable_write_cache": false,
+    "_enable_write_cache_comment": "EXPERIMENTAL: Enable write cache (may speed up)",
+    
+    "parallel_transfers": false,
+    "_parallel_transfers_comment": "EXPERIMENTAL: Parallel transfers (not recommended)",
+    
+    "use_direct_io": false,
+    "_use_direct_io_comment": "EXPERIMENTAL: Use direct I/O (bypass system cache)"
+  }
+}

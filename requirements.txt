@@ -1,0 +1,25 @@
+# Requirements for JoeyN64 Manager
+# Python 3.7+ required
+
+# External dependencies
+watchdog>=3.0.0  # For file system monitoring (staged write feature)
+
+# Note: The following modules are usually included
+# in the standard Python 3 installation on macOS
+
+# Standard library modules used:
+# - tkinter (GUI)
+# - pathlib (path manipulation)
+# - subprocess (command execution)
+# - json (configuration)
+# - logging (logging)
+# - threading (asynchronous operations)
+# - queue (inter-thread communication)
+# - shutil (file operations)
+# - datetime (timestamping)
+
+# Installation:
+# pip3 install -r requirements.txt
+
+# To check that everything is installed:
+# python3 test_installation.py
